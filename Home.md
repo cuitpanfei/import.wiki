@@ -17,4 +17,4 @@
 
 # 文档
 
-- [快速开始](QuickStart.md)
+- [快速开始](QuickStart)
