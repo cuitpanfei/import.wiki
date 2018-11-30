@@ -35,3 +35,95 @@
     |终端名称（唯一）|终端标识（唯一）|版本号|规格|终端型号
     |---|---|---|---|---
     |pf-01|aba-pf|v1.0|230*40|pf
+    
+    模板类：
+    ```java
+    import com.pfinfo.impor.annotation.ImportModel;
+    import com.pfinfo.impor.annotation.ModelField;
+    
+    @ImportModel(sheetName = "终端")
+    public class TerminalInfo {
+        
+        @ModelField(columnName="终端名称（唯一）")
+        private String name;
+        
+        @ModelField(columnName="终端标识（唯一）")
+        private String devSN;
+        
+        
+        @ModelField(columnName="版本号")
+        private String version;
+        
+        @ModelField(columnName="规格")
+        private String specifications;
+        
+        @ModelField(columnName="终端型号")
+        private String model;
+    
+        public String getName() {
+            return name;
+        }
+    
+        public void setName(String name) {
+            this.name = name;
+        }
+    
+        public String getDevSN() {
+            return devSN;
+        }
+    
+        public void setDevSN(String devSN) {
+            this.devSN = devSN;
+        }
+    
+        public String getVersion() {
+            return version;
+        }
+    
+        public void setVersion(String version) {
+            this.version = version;
+        }
+    
+        public String getSpecifications() {
+            return specifications;
+        }
+    
+        public void setSpecifications(String specifications) {
+            this.specifications = specifications;
+        }
+    
+        public String getModel() {
+            return model;
+        }
+    
+        public void setModel(String model) {
+            this.model = model;
+        }
+    }
+
+    ```
+    
+- 4、撰写转化方法
+
+    ```java
+    @RestController
+    public class ImportTerminalController {
+    	
+    	/**
+    	 * 如果要使用ImportUtil，启动类上必须使用注解：
+    	 *  <code>@EnableImportUtil</code> ，否则，将导致应用无法启动。
+    	 */
+    	@Autowired
+    	private ImportUtil importUtil;
+    	
+    	/**
+    	 * 将url路径对应的文件内容转换为list集合并返回。
+    	 * @param fileUrl 文件 url 路径
+    	 * @return list集合。
+    	 */
+    	@GetMapping({"","/","/importInfo"})
+    	public List<TerminalInfo> importInfo(String fileUrl){
+    		return importUtil.getData(TerminalInfo.class, fileUrl);
+    	}    
+    }
+    ```
